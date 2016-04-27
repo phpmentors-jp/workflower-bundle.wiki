@@ -9,15 +9,15 @@ A Symfony bundle for [Workflower](https://github.com/phpmentors-jp/workflower)
 ## Features
 
 * Integration with the service container by the `phpmentors_workflower.process_aware` tag
-* Integration with the security system for Workflower's participants
+* Integration with the security system for workflow participants
 * Transparent serialization/deserialization support for entities with Doctrine ORM
-* Multiple workflow contexts (BPMN 2.0 definition directories) with configuration
+* Multiple workflow contexts (which are directories where BPMN files are stored)
 
 ## Requirements
 
 * PHP `5.3.9` or greater
 * [Doctrine Annotations](http://doctrine-common.readthedocs.org/en/latest/reference/annotations.html) `1.0` or greater
-* [Workflower](https://github.com/phpmentors-jp/workflower/wiki) `1.0.0` or greater
+* [Workflower](https://github.com/phpmentors-jp/workflower/wiki) `1.1.0` or greater
 * [Symfony Config component](http://symfony.com/doc/current/components/config/index.html) `2.7.0` or greater
 * [Symfony DependencyInjection component](http://symfony.com/doc/current/components/dependency_injection/index.html) `2.7.0` or greater
 * [Symfony Finder component](https://symfony.com/doc/current/components/finder.html) `2.7.0` or greater
@@ -35,13 +35,13 @@ First, add the dependency to `phpmentors/workflower-bundle` into your `composer.
 **Stable version:**
 
 ```
-composer require phpmentors/workflower-bundle "1.0.*"
+composer require phpmentors/workflower-bundle "1.1.*"
 ```
 
 **Development version:**
 
 ```
-composer require phpmentors/workflower-bundle "~1.1@dev"
+composer require phpmentors/workflower-bundle "~1.2@dev"
 ```
 
 Second, add `PHPMentorsWorkflowerBundle` into your bundles to register in `AppKernel::registerBundles()` as the following:
@@ -68,7 +68,7 @@ phpmentors_workflower:
     serializer_service: phpmentors_workflower.base64_php_workflow_serializer # Defaults to `phpmentors_workflower.php_workflow_serializer`
     workflow_contexts:
         app:
-            definition_dir: "%kernel.root_dir%/../src/AppBundle/Resources/config/workflower" # A directory where BPMN 2.0 definition files for the `app` context are stored
+            definition_dir: "%kernel.root_dir%/../src/AppBundle/Resources/config/workflower" # A directory where BPMN files for the `app` context are stored
 ```
 
 ## Documentation
@@ -93,7 +93,7 @@ If you find a bug or have a question, or want to request a feature, create an is
 
 ## Copyright
 
-Copyright (c) 2015 KUBO Atsuhiro, All rights reserved.
+Copyright (c) 2015-2016 KUBO Atsuhiro, All rights reserved.
 
 ## License
 
