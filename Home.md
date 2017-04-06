@@ -75,6 +75,7 @@ phpmentors_workflower:
 
 ## Documentation
 
+* [Quick Start Guide](https://github.com/phpmentors-jp/workflower/blob/master/docs/GUIDE.md)
 * [Release Notes](https://github.com/phpmentors-jp/workflower-bundle/releases)
 
 ## Source
